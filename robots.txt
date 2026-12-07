@@ -1,0 +1,3 @@
+# Vorschau: Indexierung per noindex (Meta-Tag und HTTP-Header) gesperrt
+User-agent: *
+Allow: /
