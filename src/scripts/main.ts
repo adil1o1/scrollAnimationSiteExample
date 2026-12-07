@@ -59,6 +59,18 @@ document.querySelectorAll<HTMLElement>('[data-embed]').forEach((tile) => {
   });
 });
 
+// Seitlich scrollbare Reihe (TikTok auf dem Handy): Position für den kleinen Fortschrittsbalken
+document.querySelectorAll<HTMLElement>('[data-scroller]').forEach((list) => {
+  const bar = list.parentElement?.querySelector<HTMLElement>('.videos__progress');
+  if (!bar) return;
+  const update = () => {
+    const max = list.scrollWidth - list.clientWidth;
+    bar.style.setProperty('--progress', max > 0 ? String(Math.min(1, Math.max(0, list.scrollLeft / max))) : '0');
+  };
+  list.addEventListener('scroll', update, { passive: true });
+  update();
+});
+
 // Anfrageformular
 document.querySelectorAll<HTMLFormElement>('[data-form]').forEach((form) => {
   const status = form.querySelector<HTMLElement>('[data-form-status]');

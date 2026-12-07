@@ -25,7 +25,7 @@ const empty = Math.max(0, slots - ids.length);
     <h3>TikTok</h3>
     {profileUrl && <a href={profileUrl} rel="noopener">Zum Profil</a>}
   </div>
-  <ul class="videos__grid videos__grid--tall" role="list">
+  <ul class="videos__grid videos__grid--tall" role="list" tabindex="0" aria-label="TikTok-Videos, seitlich scrollbar" data-scroller>
     {
       ids.map((id, i) => (
         <li class="video video--tall" data-embed={`https://www.tiktok.com/player/v1/${id}?autoplay=1`} data-embed-title={`TikTok-Video ${i + 1}`}>
@@ -46,4 +46,6 @@ const empty = Math.max(0, slots - ids.length);
       ))
     }
   </ul>
+  <!-- Phones: the native scrollbar is hidden; this small bar shows the swipe position instead -->
+  <div class="videos__progress" aria-hidden="true"><span></span></div>
 </div>
