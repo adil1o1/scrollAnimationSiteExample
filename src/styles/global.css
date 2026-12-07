@@ -197,7 +197,7 @@ a { color: inherit; }
 .chapter--fir { --bg: var(--fir); --fg: #fff; --fg-soft: #d5e4cf; --title: #fff; --focus: var(--lime); }
 .chapter__sticky { display: grid; gap: 2rem; padding: 3.5rem var(--pad); }
 .chapter__text { width: 100%; max-width: 40rem; }
-.chapter__title { font-size: clamp(2rem, 8.6vw, 3rem); color: var(--title); }
+.chapter__title { font-size: clamp(2rem, 8.6vw, 3rem); color: var(--title); text-wrap: wrap; }
 .chapter__title .line { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
 .chapter__title .line > span { display: block; }
 .chapter__lead { margin-top: 1.25rem; font-size: 1.2rem; line-height: 1.45; color: var(--fg-soft); }
