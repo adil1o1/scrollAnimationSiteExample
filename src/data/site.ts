@@ -187,7 +187,8 @@ export const site = {
     tiktok: {
       profileUrl: '', // e.g. 'https://www.tiktok.com/@hofhelden'
       videos: [] as string[],
-      placeholders: 3,
+      /** Tiles in the row (full width, 6 across on desktop). Slots without a video show "Video folgt". */
+      slots: 6,
     },
   },
 

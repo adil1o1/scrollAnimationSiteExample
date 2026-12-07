@@ -2,13 +2,22 @@
 /**
  * TikTok-Einbettungen mit Zwei-Klick-Lösung (keine Verbindung zu TikTok vor dem Klick).
  *
- *   <TikTokEmbeds videos={['https://www.tiktok.com/@name/video/123…']} profileUrl="https://www.tiktok.com/@…" />
+ *   <TikTokEmbeds videos={['https://www.tiktok.com/@name/video/123…']} profileUrl="https://www.tiktok.com/@…" slots={6} />
+ *
+ * The row always spans the full content width: 6 tiles across on desktop,
+ * 3 across on tablets, a swipeable row on phones.
  */
 import { tiktokId } from '../lib/video';
 
-interface Props { videos?: readonly string[]; profileUrl?: string; placeholders?: number }
-const { videos = [], profileUrl = '', placeholders = 3 } = Astro.props;
+interface Props {
+  videos?: readonly string[];
+  profileUrl?: string;
+  /** Number of tiles in the row. Free slots show a "Video folgt" tile so the row always spans the full width. */
+  slots?: number;
+}
+const { videos = [], profileUrl = '', slots = 6 } = Astro.props;
 const ids = videos.map(tiktokId).filter((id): id is string => !!id);
+const empty = Math.max(0, slots - ids.length);
 ---
 
 <div class="videos__block">
@@ -18,22 +27,23 @@ const ids = videos.map(tiktokId).filter((id): id is string => !!id);
   </div>
   <ul class="videos__grid videos__grid--tall" role="list">
     {
-      ids.length > 0
-        ? ids.map((id, i) => (
-            <li class="video video--tall" data-embed={`https://www.tiktok.com/player/v1/${id}?autoplay=1`} data-embed-title={`TikTok-Video ${i + 1}`}>
-              <button class="video__load" type="button">
-                <span class="video__play" aria-hidden="true" />
-                <span>Video laden</span>
-                <small>Beim Laden werden Daten an TikTok übertragen.</small>
-              </button>
-            </li>
-          ))
-        : Array.from({ length: placeholders }).map(() => (
-            <li class="video video--tall video--empty">
-              <span class="video__play" aria-hidden="true" />
-              <span>Video folgt</span>
-            </li>
-          ))
+      ids.map((id, i) => (
+        <li class="video video--tall" data-embed={`https://www.tiktok.com/player/v1/${id}?autoplay=1`} data-embed-title={`TikTok-Video ${i + 1}`}>
+          <button class="video__load" type="button">
+            <span class="video__play" aria-hidden="true" />
+            <span>Video laden</span>
+            <small>Beim Laden werden Daten an TikTok übertragen.</small>
+          </button>
+        </li>
+      ))
+    }
+    {
+      Array.from({ length: empty }).map(() => (
+        <li class="video video--tall video--empty">
+          <span class="video__play" aria-hidden="true" />
+          <span>Video folgt</span>
+        </li>
+      ))
     }
   </ul>
 </div>

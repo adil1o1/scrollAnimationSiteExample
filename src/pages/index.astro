@@ -31,7 +31,7 @@ const { servicesIntro, services, videos } = site;
         <p>{videos.text}</p>
       </header>
       <YouTubeGrid videos={videos.youtube.videos} channelUrl={videos.youtube.channelUrl} placeholders={videos.youtube.placeholders} />
-      <TikTokEmbeds videos={videos.tiktok.videos} profileUrl={videos.tiktok.profileUrl} placeholders={videos.tiktok.placeholders} />
+      <TikTokEmbeds videos={videos.tiktok.videos} profileUrl={videos.tiktok.profileUrl} slots={videos.tiktok.slots} />
     </div>
   </section>
 

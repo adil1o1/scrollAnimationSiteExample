@@ -62,7 +62,7 @@ The AI images are **stand-ins, not HofHelden's work**. They carry the tag "Symbo
 
 ### Videos
 
-`YouTubeGrid.astro` and `TikTokEmbeds.astro` take a list of URLs. With an empty list they render placeholder tiles. With URLs they render a "Video laden" button; the iframe (and with it the connection to YouTube/TikTok) is only created after that click. The grid does not pull "latest videos" from the channel automatically, because that needs the YouTube API or a build-time fetch; add links by hand or wire that up later.
+`YouTubeGrid.astro` and `TikTokEmbeds.astro` take a list of URLs. With an empty list they render placeholder tiles. With URLs they render a "Video laden" button; the iframe (and with it the connection to YouTube/TikTok) is only created after that click. The TikTok row always spans the full content width (6 tiles on desktop, 3 on tablets, a swipeable row on phones); `videos.tiktok.slots` sets the tile count, and slots without a video show a "Video folgt" tile. The grid does not pull "latest videos" from the channel automatically, because that needs the YouTube API or a build-time fetch; add links by hand or wire that up later.
 
 ### Enquiry form
 
