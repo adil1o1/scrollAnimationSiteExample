@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ServiceChapter from '../components/ServiceChapter.astro';
+import Trust from '../components/Trust.astro';
+import YouTubeGrid from '../components/YouTubeGrid.astro';
+import TikTokEmbeds from '../components/TikTokEmbeds.astro';
+import Contact from '../components/Contact.astro';
+import { site } from '../data/site';
+
+const { servicesIntro, services, videos } = site;
+---
+
+<Base>
+  <Hero />
+
+  <section class="services" id="leistungen">
+    <header class="services__intro">
+      <h2>{servicesIntro.title}</h2>
+      <p>{servicesIntro.text}</p>
+    </header>
+    {services.map((service, index) => <ServiceChapter service={service} index={index} />)}
+  </section>
+
+  <Trust />
+
+  <section class="videos" id="videos">
+    <div class="videos__inner">
+      <header class="videos__intro">
+        <h2>{videos.title}</h2>
+        <p>{videos.text}</p>
+      </header>
+      <YouTubeGrid videos={videos.youtube.videos} channelUrl={videos.youtube.channelUrl} placeholders={videos.youtube.placeholders} />
+      <TikTokEmbeds videos={videos.tiktok.videos} profileUrl={videos.tiktok.profileUrl} placeholders={videos.tiktok.placeholders} />
+    </div>
+  </section>
+
+  <Contact />
+</Base>

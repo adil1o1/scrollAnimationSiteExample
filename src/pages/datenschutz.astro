@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const { legal, contact } = site;
+---
+
+<Base title={`Datenschutz – ${site.legalName}`} description={`Datenschutzerklärung der ${site.legalName}`} plain>
+  <article class="legal">
+    <h1>Datenschutzerklärung</h1>
+    <p class="legal__warn">
+      Platzhaltertext: Dieser Entwurf beschreibt, wie die Website technisch arbeitet. Er ersetzt keine rechtliche
+      Prüfung und muss vor der Veröffentlichung von einer fachkundigen Stelle geprüft und ergänzt werden.
+    </p>
+
+    <h2>1. Verantwortlicher</h2>
+    <p>
+      {site.legalName}, {legal.street}, {legal.city}<br />
+      Telefon: {contact.phoneDisplay}, E-Mail: {contact.email}
+    </p>
+
+    <h2>2. Hosting und Server-Logfiles</h2>
+    <p>
+      Diese Website wird bei {legal.hostingProvider} gehostet. Beim Aufruf der Seiten verarbeitet der Hoster
+      technisch notwendige Daten (u. a. IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browsertyp) in
+      Server-Logfiles. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. [Auftragsverarbeitungsvertrag mit dem Hoster
+      und Speicherdauer ergänzen.]
+    </p>
+
+    <h2>3. Cookies, Tracking und Schriftarten</h2>
+    <p>
+      Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Schriftarten werden vom
+      eigenen Server geladen; es besteht keine Verbindung zu Google Fonts oder anderen Dritten.
+    </p>
+
+    <h2>4. Kontaktformular, E-Mail und Telefon</h2>
+    <p>
+      Wenn Sie uns über das Formular, per E-Mail oder telefonisch kontaktieren, verarbeiten wir Ihre Angaben (Name,
+      E-Mail-Adresse, optional Telefonnummer, gewählte Leistung, Nachricht), um Ihre Anfrage zu bearbeiten.
+      Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, bei sonstigen Anfragen Art. 6 Abs. 1 lit. f DSGVO.
+      [Falls ein Formular-Dienstleister eingesetzt wird: Name, Sitz, Auftragsverarbeitung und ggf.
+      Drittlandübermittlung ergänzen. Speicherdauer ergänzen.]
+    </p>
+
+    <h2>5. Eingebettete Videos (YouTube, TikTok)</h2>
+    <p>
+      Videos werden erst geladen, wenn Sie auf „Video laden“ klicken. Erst dann wird eine Verbindung zu YouTube
+      (Google Ireland Limited) bzw. TikTok (TikTok Technology Limited) aufgebaut und es können Daten, auch in
+      Drittländer, übertragen werden. Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO.
+      [Details und Links zu den Datenschutzerklärungen der Anbieter ergänzen.]
+    </p>
+
+    <h2>6. Ihre Rechte</h2>
+    <p>
+      Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
+      Datenübertragbarkeit und Widerspruch sowie das Recht, eine erteilte Einwilligung jederzeit zu widerrufen.
+      Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren. [Zuständige Aufsichtsbehörde
+      ergänzen.]
+    </p>
+  </article>
+</Base>

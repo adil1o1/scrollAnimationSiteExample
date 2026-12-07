@@ -1,0 +1,70 @@
+---
+import { Picture } from 'astro:assets';
+import { site } from '../data/site';
+import { img } from '../lib/images';
+import PlaceholderTag from './PlaceholderTag.astro';
+
+const { hero, contact, cta } = site;
+const pillars = hero.frames.filter((f) => 'pillar' in f);
+---
+
+<section class="hero" id="top" data-hero>
+  <div class="hero__sticky">
+    <div class="hero__copy" data-hero-copy>
+      <h1 class="hero__title">
+        {hero.headline.map((line) => <span>{line} </span>)}
+      </h1>
+      <p class="hero__intro">{hero.intro}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={`tel:${contact.phoneHref}`}>{cta.call}</a>
+        <a class="btn btn--ghost" href="#kontakt">{cta.enquire}</a>
+      </div>
+    </div>
+
+    <div class="hero__stage" data-hero-stage>
+      <div class="hero__media" data-hero-media>
+        {
+          hero.frames.map((frame, i) => (
+            <div
+              class:list={[
+                'hero__frame',
+                i > 0 && i < hero.frames.length - 1 && 'hero__frame--wipe',
+                i > 0 && i < hero.frames.length - 1 && i % 2 === 1 && 'hero__frame--from-right',
+                i === hero.frames.length - 1 && i > 0 && 'hero__frame--fade',
+                'staticFallback' in frame && frame.staticFallback && 'hero__frame--static',
+              ]}
+              data-hero-frame
+            >
+              <Picture
+                src={img(frame.image)}
+                alt={frame.alt}
+                formats={['avif', 'webp']}
+                widths={[640, 960, 1376]}
+                sizes="(max-width: 899px) 190vw, 100vw"
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchpriority={i === 0 ? 'high' : 'auto'}
+                decoding="async"
+              />
+              {i > 0 && i < hero.frames.length - 1 && <i class="hero__edge" aria-hidden="true" />}
+            </div>
+          ))
+        }
+      </div>
+      <div class="hero__scrim" data-hero-scrim></div>
+      <PlaceholderTag show={hero.placeholder} label={hero.placeholderLabel} />
+    </div>
+
+    <ul class="hero__captions" role="list">
+      {
+        pillars.map((p) => (
+          <li class="hero__caption" data-hero-caption>
+            <strong>{'pillar' in p && p.pillar}</strong>
+            <span>{'text' in p && p.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="hero__hint" data-hero-hint aria-hidden="true">Scrollen</p>
+  </div>
+</section>

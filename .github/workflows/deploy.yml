@@ -1,0 +1,55 @@
+# Builds the site and publishes the finished static files (dist/) to the
+# `deploy` branch. Hostinger (hPanel → Advanced → Git) is connected to that
+# branch, so every push to `main` ends up on the demo subdomain.
+name: Build and publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Demo build: own address, locked out of search engines.
+      # For the real launch build without these two variables.
+      SITE_URL: https://scrollanimationexampleinastro.codeskglobal.com
+      NOINDEX: 'true'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Publish dist/ to the deploy branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin deploy >/dev/null; then
+            git fetch --depth=1 origin deploy
+            git worktree add -B deploy ../site origin/deploy
+          else
+            git worktree add --orphan -b deploy ../site
+          fi
+          rsync -a --delete --exclude='.git' dist/ ../site/
+          cd ../site
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+          else
+            git commit -m "Deploy ${GITHUB_SHA::7}"
+            git push origin deploy
+          fi

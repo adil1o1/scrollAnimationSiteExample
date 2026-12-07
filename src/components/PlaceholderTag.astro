@@ -1,0 +1,7 @@
+---
+/** Kleiner Hinweis auf Platzhalter-Bildern. Verschwindet, sobald in site.ts `placeholder: false` steht. */
+interface Props { show?: boolean; label?: string }
+const { show = false, label = 'Platzhalter – Foto ersetzen' } = Astro.props;
+---
+
+{show && <span class="ph-tag">{label}</span>}

@@ -1,0 +1,40 @@
+---
+/**
+ * YouTube-Raster mit Zwei-Klick-Lösung:
+ * Erst nach Klick auf "Video laden" wird youtube-nocookie.com kontaktiert.
+ *
+ *   <YouTubeGrid videos={['https://youtu.be/…', …]} channelUrl="https://www.youtube.com/@…" />
+ */
+import { youtubeId } from '../lib/video';
+
+interface Props { videos?: readonly string[]; channelUrl?: string; placeholders?: number }
+const { videos = [], channelUrl = '', placeholders = 3 } = Astro.props;
+const ids = videos.map(youtubeId).filter((id): id is string => !!id);
+---
+
+<div class="videos__block">
+  <div class="videos__head">
+    <h3>YouTube</h3>
+    {channelUrl && <a href={channelUrl} rel="noopener">Zum Kanal</a>}
+  </div>
+  <ul class="videos__grid videos__grid--wide" role="list">
+    {
+      ids.length > 0
+        ? ids.map((id, i) => (
+            <li class="video" data-embed={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`} data-embed-title={`YouTube-Video ${i + 1}`}>
+              <button class="video__load" type="button">
+                <span class="video__play" aria-hidden="true" />
+                <span>Video laden</span>
+                <small>Beim Laden werden Daten an YouTube übertragen.</small>
+              </button>
+            </li>
+          ))
+        : Array.from({ length: placeholders }).map(() => (
+            <li class="video video--empty">
+              <span class="video__play" aria-hidden="true" />
+              <span>Video folgt</span>
+            </li>
+          ))
+    }
+  </ul>
+</div>

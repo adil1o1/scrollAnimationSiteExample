@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const { legal, contact } = site;
+---
+
+<Base title={`Impressum – ${site.legalName}`} description={`Impressum der ${site.legalName}`} plain>
+  <article class="legal">
+    <h1>Impressum</h1>
+    <p class="legal__warn">
+      Platzhalter: Alle Angaben in [eckigen Klammern] müssen vor der Veröffentlichung ersetzt werden
+      (Datei <code>src/data/site.ts</code>, Abschnitt <code>legal</code>).
+    </p>
+
+    <h2>Angaben gemäß § 5 DDG</h2>
+    <p>
+      {site.legalName}<br />
+      {legal.street}<br />
+      {legal.city}
+    </p>
+
+    <h2>Vertreten durch</h2>
+    <p>Geschäftsführung: {legal.managingDirector}</p>
+
+    <h2>Kontakt</h2>
+    <p>
+      Telefon: <a href={`tel:${contact.phoneHref}`}>{contact.phoneDisplay}</a><br />
+      E-Mail: <a href={`mailto:${contact.email}`}>{contact.email}</a>
+    </p>
+
+    <h2>Registereintrag</h2>
+    <p>
+      Eintragung im Handelsregister<br />
+      Registergericht: {legal.registerCourt}<br />
+      Registernummer: {legal.registerNumber}
+    </p>
+
+    <h2>Umsatzsteuer-ID</h2>
+    <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: {legal.vatId}</p>
+
+    <h2>Verbraucherstreitbeilegung</h2>
+    <p>
+      [Bitte prüfen und anpassen:] Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
+      Verbraucherschlichtungsstelle teilzunehmen.
+    </p>
+
+    <h2>Bildnachweise</h2>
+    <p>
+      [Platzhalterbilder: Unsplash (unsplash.com) sowie KI-generierte Symbolbilder. Nach dem Austausch gegen eigene
+      Fotos diesen Abschnitt anpassen oder entfernen.]
+    </p>
+  </article>
+</Base>

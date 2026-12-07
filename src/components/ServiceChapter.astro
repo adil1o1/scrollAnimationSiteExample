@@ -1,0 +1,63 @@
+---
+import { Picture } from 'astro:assets';
+import type { Service } from '../data/site';
+import { img } from '../lib/images';
+import PlaceholderTag from './PlaceholderTag.astro';
+
+interface Props { service: Service; index: number }
+const { service, index } = Astro.props;
+const flip = index % 2 === 1;
+const sizes = '(max-width: 899px) 150vw, 50vw';
+const widths = [480, 768, 1080, 1600];
+const label = 'placeholderLabel' in service ? service.placeholderLabel : undefined;
+---
+
+<section
+  class:list={['chapter', `chapter--${service.theme}`, flip && 'chapter--flip']}
+  id={service.id}
+  data-chapter
+  data-effect={service.effect}
+>
+  <div class="chapter__sticky">
+    <div class="chapter__text">
+      <h3 class="chapter__title">
+        {service.titleLines.map((line) => <span class="line"><span>{line}</span></span>)}
+      </h3>
+      <p class="chapter__lead" data-reveal>{service.lead}</p>
+      <ul class="chapter__points" role="list">
+        {service.points.map((p) => <li data-reveal>{p}</li>)}
+      </ul>
+      <a class="chapter__link" href="#kontakt" data-reveal>Dazu anfragen</a>
+    </div>
+
+    <div class="chapter__media" data-chapter-media>
+      {
+        service.effect === 'compare' && 'imageBefore' in service ? (
+          <div class="compare" data-compare style="--pos: 50%">
+            <Picture class="chapter__img" src={img(service.image)} alt={service.alt} formats={['avif', 'webp']} width={1600} widths={widths} sizes={sizes} loading="lazy" decoding="async" />
+            <div class="compare__before">
+              <Picture class="chapter__img" src={img(service.imageBefore)} alt={service.altBefore} formats={['avif', 'webp']} width={1600} widths={widths} sizes={sizes} loading="lazy" decoding="async" />
+            </div>
+            <span class="compare__label compare__label--before" aria-hidden="true">Vorher</span>
+            <span class="compare__label compare__label--after" aria-hidden="true">Nachher</span>
+            <span class="compare__handle" aria-hidden="true"></span>
+            <input
+              class="compare__range"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="Vorher-Nachher-Vergleich: Regler nach links zeigt mehr vom gereinigten Zustand"
+            />
+          </div>
+        ) : (
+          <div class="chapter__frame">
+            <Picture class="chapter__img" src={img(service.image)} alt={service.alt} formats={['avif', 'webp']} width={1600} widths={widths} sizes={sizes} loading="lazy" decoding="async" />
+            {service.effect === 'wipe' && <span class="chapter__cover" data-chapter-cover aria-hidden="true" />}
+          </div>
+        )
+      }
+      <PlaceholderTag show={service.placeholder} label={label} />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title={`Seite nicht gefunden – ${site.legalName}`} plain>
+  <article class="legal">
+    <h1>Diese Seite gibt es nicht</h1>
+    <p>Der Link ist veraltet oder falsch geschrieben.</p>
+    <p><a class="btn btn--primary" href="/">Zur Startseite</a></p>
+  </article>
+</Base>

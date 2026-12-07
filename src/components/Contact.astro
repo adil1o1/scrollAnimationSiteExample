@@ -1,0 +1,76 @@
+---
+import { site } from '../data/site';
+const { contact, form, contactSection, services } = site;
+const serviceNames = services.map((s) => s.titleLines.join(' ').replaceAll('­', ''));
+---
+
+<section class="contact" id="kontakt" data-contact>
+  <div class="contact__inner">
+    <div class="contact__direct">
+      <h2>{contactSection.title}</h2>
+      <p>{contactSection.text}</p>
+      <a class="contact__phone" href={`tel:${contact.phoneHref}`}>{contact.phoneDisplay}</a>
+      <p class="contact__person">
+        {contact.person}<br />
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      </p>
+    </div>
+
+    <form
+      class="form"
+      data-form
+      action={form.endpoint || `mailto:${contact.email}`}
+      method="post"
+      data-endpoint={form.endpoint}
+      data-mailto={contact.email}
+      data-success={form.success}
+      data-error={form.error}
+    >
+      <h3>{form.title}</h3>
+      <p class="form__intro">{form.text}</p>
+
+      <div class="form__row">
+        <label>
+          <span>Name</span>
+          <input type="text" name="name" autocomplete="name" required />
+        </label>
+        <label>
+          <span>Telefon <em>(optional)</em></span>
+          <input type="tel" name="telefon" autocomplete="tel" />
+        </label>
+      </div>
+      <label>
+        <span>E-Mail</span>
+        <input type="email" name="email" autocomplete="email" required />
+      </label>
+      <label>
+        <span>Worum geht es?</span>
+        <select name="leistung">
+          <option value="">Bitte wählen</option>
+          {serviceNames.map((n) => <option>{n}</option>)}
+          <option>Etwas anderes</option>
+        </select>
+      </label>
+      <label>
+        <span>Ihre Nachricht</span>
+        <textarea name="nachricht" rows="4" required></textarea>
+      </label>
+
+      <!-- Honeypot gegen Spam: für Menschen unsichtbar -->
+      <label class="form__hp" aria-hidden="true">
+        <span>Bitte leer lassen</span>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+      </label>
+
+      <label class="form__consent">
+        <input type="checkbox" name="einwilligung" value="ja" required />
+        <span>
+          {form.consent} Details in der <a href="/datenschutz/">Datenschutzerklärung</a>.
+        </span>
+      </label>
+
+      <button class="btn btn--primary" type="submit">{site.cta.enquire}</button>
+      <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
